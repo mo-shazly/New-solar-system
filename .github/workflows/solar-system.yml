@@ -41,3 +41,38 @@ jobs:
                  name: my-artifact
                  path: test-results.xml
 
+    code-coverage:
+        needs: unit-testing
+        name: cod-coverage
+        strategy:
+            matrix:
+                os: [ubuntu-latest,macos-latest]
+                nodejs_version: [18,20,24]
+                exclude:
+                    - os: macos-latest
+                      nodejs_version: 24
+
+        runs-on: ${{ matrix.os }}
+
+        steps:
+            - name: checkout
+              uses: actions/checkout@v7.0.1
+
+            - name: setup node
+              uses: actions/setup-node@v7
+              with:
+               node-version: ${{ matrix.nodejs_version }}
+
+            - name: install npm
+              run: npm install
+
+           - name: run coverage
+             run: npm run coverage
+
+            - name: upload artifact
+              uses: actions/upload-artifact@v7
+              with:
+                 name: coverage-results
+                 path: coverage
+
+
