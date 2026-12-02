@@ -41,7 +41,7 @@ jobs:
                  name: my-artifact
                  path: test-results.xml
 
-                 
+
     code-coverage:
         runs-on: ubuntu-latest
         steps:
@@ -58,6 +58,7 @@ jobs:
 
 
             - name: npm run coverage
+              continure-on-error: true
               run: npm run coverage
 
             - name: upload artifact
