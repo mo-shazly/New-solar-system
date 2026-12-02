@@ -12,8 +12,8 @@ jobs:
         name: unit-testing
         strategy:
             matrix:
-                os: [ubuntu-latest]
-                nodejs_version: [18,20]
+                os: [ubuntu-latest,macos-latest]
+                nodejs_version: [18,20,24]
 
         runs-on: ${{ matrix.os }}
 
