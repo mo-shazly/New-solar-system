@@ -42,7 +42,9 @@ jobs:
                  path: test-results.xml
 
 
+
     code-coverage:
+        needs: unit-testong
         runs-on: ubuntu-latest
         steps:
             - name: checkout
