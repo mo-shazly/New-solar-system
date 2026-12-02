@@ -40,10 +40,9 @@ jobs:
               with:
                  name: my-artifact
                  path: test-results.xml
-    code-coverage:
-        name:  coverage
-        runs-on: ubuntu-latest
 
+    code-coverage:
+        runs-on: ubuntu-latest
         steps:
             - name: checkout
               uses: actions/checkout@v7.0.1
@@ -56,14 +55,19 @@ jobs:
             - name: install npm
               run: npm install
 
-           - name: run coverage
-             run: npm run coverage
+
+            - name: npm run coverage
+              run: npm run coverage
 
             - name: upload artifact
               uses: actions/upload-artifact@v7
               with:
                  name: coverage-results
                  path: coverage
+
+            
+
+            
 
 
     
