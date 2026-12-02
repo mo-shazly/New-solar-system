@@ -56,9 +56,8 @@ jobs:
             - name: install npm
               run: npm install
 
-
             - name: npm run coverage
-              continure-on-error: true
+              continue-on-error: true
               run: npm run coverage
 
             - name: upload artifact
