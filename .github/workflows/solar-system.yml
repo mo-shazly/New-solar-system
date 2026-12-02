@@ -43,7 +43,7 @@ jobs:
 
     code-coverage:
         needs: unit-testing
-        name: cod-coverage
+        name: code coverage
         strategy:
             matrix:
                 os: [ubuntu-latest,macos-latest]
