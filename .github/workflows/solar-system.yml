@@ -49,7 +49,7 @@ jobs:
                  path: test-results.xml
 
     code-coverage:
-        needs: unit-testong
+        needs: unit-testing
         runs-on: ubuntu-latest
         steps:
             - name: checkout
