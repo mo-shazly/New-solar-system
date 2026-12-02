@@ -40,7 +40,6 @@ jobs:
               with:
                  name: my-artifact
                  path: test-results.xml
-                 
     code-coverage:
         name:  coverage
         runs-on: ubuntu-latest
